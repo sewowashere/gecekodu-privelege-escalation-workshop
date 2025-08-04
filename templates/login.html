@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="form-container">
+        <h1>Minecarft Panel Girişi</h1>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Kullanıcı Adı" required>
+            <input type="password" name="password" placeholder="Şifre" required>
+            <input type="submit" value="Giriş Yap">
+        </form>
+        <a href="{{ url_for('register') }}">Hesabın yok mu? Kaydol</a>
+    </div>
+{% endblock %}

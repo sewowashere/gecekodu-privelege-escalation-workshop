@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="dashboard">
+        <h1>Sunucu Yöneticisi [ADMIN]</h1>
+        <p>Sunucunun başlangıç komutunu düzenle ve çalıştır.</p>
+        
+        <form method="POST">
+            <label for="startup_command">Başlangıç Komutu:</label>
+            <textarea name="startup_command">{{ request.form.get('startup_command', default_command) }}</textarea>
+            <input type="submit" value="KOMUTU ÇALIŞTIR">
+        </form>
+        
+        {% if output %}
+            <h3>Konsol Çıktısı:</h3>
+            <pre class="console">{{ output }}</pre>
+        {% endif %}
+        
+        <a href="{{ url_for('dashboard') }}" class="button-back">Geri Dön</a>
+    </div>
+{% endblock %}

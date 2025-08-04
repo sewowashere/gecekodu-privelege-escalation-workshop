@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="dashboard">
+        <h1>Hoş Geldin, {{ current_user.username }}!</h1>
+        <p>Burası senin Minecraft sunucu panelin.</p>
+        
+        {% if current_user.user_type == 1 %}
+            <div class="admin-panel">
+                <h3>YÖNETİCİ PANELİ</h3>
+                <p>Yönetici yetkilerine sahipsin!</p>
+                <a href="{{ url_for('server_manager') }}" class="button-admin">Sunucuyu Yönet</a>
+            </div>
+        {% else %}
+            <div class="user-panel">
+                <h3>Oyuncu Paneli</h3>
+                <p>Sunucun şu an kapalı.</p>
+                <form action="{{ url_for('start_server') }}" method="POST">
+                    <input type="submit" value="Sunucuyu Başlat">
+                </form>
+            </div>
+        {% endif %}
+        
+        <a href="{{ url_for('logout') }}" class="button-logout">Çıkış Yap</a>
+    </div>
+{% endblock %}
